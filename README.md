@@ -1,5 +1,9 @@
 # MetaEngine MCP Server
 
+<!-- metaengine:distribution -->
+[Package guide](https://www.metaengine.eu/mcp) · [npm](https://www.npmjs.com/package/@metaengine/mcp-server)
+<!-- /metaengine:distribution -->
+
 [![npm version](https://img.shields.io/npm/v/@metaengine/mcp-server.svg)](https://www.npmjs.com/package/@metaengine/mcp-server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
