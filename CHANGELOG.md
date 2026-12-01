@@ -2,6 +2,17 @@
 
 All notable changes to MetaEngine MCP Server will be documented in this file.
 
+## [1.7.0] - 2026-11-30
+
+### Added
+
+- MCP clients can discover tools using protocol version `2026-07-28`. Existing clients can continue to use the `initialize` handshake.
+- Set `javaSpringOptions.apiVersion` with `framework: "java-spring"` when generating from OpenAPI, GraphQL, or Protobuf.
+
+### Changed
+
+- This release requires Node.js 20 or later.
+
 ## [1.6.1] - 2026-11-26
 
 ### Fixed
