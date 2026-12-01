@@ -1,7 +1,7 @@
 # Terms of Service
 
 **Effective Date**: November 27, 2025
-**Last Updated**: September 15, 2026
+**Last Updated**: November 28, 2026
 
 ## Agreement to Terms
 
@@ -139,7 +139,7 @@ See our **[Privacy Policy](./PRIVACY.md)** for details on data handling.
 **Summary:**
 - The local MCP server runs over stdio; generation payloads are sent to the hosted MetaEngine API for ephemeral processing
 - Submitted generation content and generated file contents are not persisted or logged
-- Anonymous operational metadata is retained as enumerated in the Privacy Policy
+- Anonymous operational metadata is retained as enumerated in the Privacy Policy. The hosted API returns a server-minted operation reference for supported generation responses.
 - The server does not automatically scan or upload existing project source files
 - Source or `customCode` content explicitly included in a generation payload is part of that payload and is sent to the hosted MetaEngine API
 
@@ -156,7 +156,7 @@ See our **[Privacy Policy](./PRIVACY.md)** for details on data handling.
 ### Third-Party Code
 
 The Service uses:
-- **@modelcontextprotocol/sdk** - MIT License
+- **@modelcontextprotocol/server** and **@modelcontextprotocol/core** — Apache 2.0 License
 - **TypeScript** - Apache 2.0 License
 - Other open source dependencies (see package.json)
 
@@ -264,4 +264,4 @@ Repository: https://github.com/meta-engine/mcp-server
 
 By using MetaEngine MCP Server, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
 
-**Last Updated**: September 15, 2026
+**Last Updated**: November 28, 2026

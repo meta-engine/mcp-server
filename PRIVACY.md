@@ -2,7 +2,7 @@
 
 **Effective Date**: November 27, 2025
 
-**Last Updated**: September 15, 2026
+**Last Updated**: November 28, 2026
 
 ## Overview
 
@@ -51,8 +51,17 @@ Anonymous operational metadata is retained for service reliability, performance 
 - **Endpoint family and method** — a normalized value identifying `POST MCP generation` or `POST Converter generation`; the caller Host, path, query, full request URL, and request Source field are removed
 - **Request outcome** — request timestamp, duration, HTTP response status/result code, and success outcome
 - **Request size** — `Content-Length` converted to kilobytes as `RequestSizeKB` when that header-derived value is available
-- **Telemetry reference** — a server-minted 32-character hexadecimal identifier used for the telemetry operation and request; incoming `Request-Id`, `traceparent`, `tracestate`, baggage, `Request-Context`, `Correlation-Context`, `ai_legacyRootId`, and parent/correlation values are stripped or replaced
+- **Telemetry reference** — a server-minted 32-character hexadecimal identifier used for the telemetry operation and request, and returned in the hosted API response as `X-MetaEngine-Operation-Id` for successes, rejections and handled failures. Incoming `Request-Id`, `traceparent`, `tracestate`, baggage, `Request-Context`, `Correlation-Context`, `ai_legacyRootId`, and parent/correlation values are stripped or replaced
 - **MCP client version (`McpVersion`)** — retained only for MCP generation requests and events; the `X-MCP-Version` value is kept only when it is version-shaped and no more than 32 characters, otherwise it is recorded as `unknown`
+
+- **Completion category and target** — `Category` identifies schema conversion or type-graph generation. The converter route provides a bounded `Api` and `Target`; type-graph requests can carry a supported `Language`. An unavailable value is omitted or recorded as unknown.
+- **Completion outcome (`Outcome`)** — success, rejection, failure, cancellation or unknown.
+- **Declared client class (`ClientClass`)** — MCP server, MetaEngine website or unknown, based on allowlisted request signals. This is a coarse indication of the declared client.
+- **Engine and serving slot** — `EngineVersion` identifies the deployed generator build and `Slot` is production, staging, dev or unknown.
+
+### Verification Receipts
+
+MetaEngine keeps private receipts for its own CI and operator checks. The receipt contains the returned operation reference, the check cohort, the serving slot and the UTC date. It lets MetaEngine count its own requests separately when reporting aggregate usage.
 
 ### Generation Event Telemetry
 
@@ -104,6 +113,7 @@ Anonymous operational metadata is used only to:
 2. Diagnose incidents using the correlation ID supplied to the caller
 3. Understand aggregate request and output shape without retaining content
 4. Monitor the success, status, and timing of redacted external URL resolution
+5. Separate trusted verification requests from other requests in aggregate usage reporting
 
 ---
 
@@ -140,6 +150,8 @@ Source or `customCode` content explicitly included in a generation payload is pa
 ## Infrastructure and Third-Party Services
 
 The hosted MetaEngine API runs on Microsoft Azure. Azure Monitor/Application Insights receives the sanitized request telemetry, allowlisted generation events, and redacted external-dependency outcomes enumerated in this policy as an infrastructure and operational telemetry processor.
+
+Request, trace and dependency telemetry is retained for 90 days in Application Insights. MetaEngine keeps private verification receipts within that reporting window.
 
 Azure Monitor also attaches its standard telemetry-record, service-resource, and SDK envelope, such as record type/timestamp/severity where applicable, Azure resource identity, and Application Insights SDK/version metadata. Those fields identify the retained record, MetaEngine service, and telemetry runtime, not the caller. The application clears the service hostname/role name and the caller user, account, authentication, IP, location, device, session, and correlation context fields described above.
 
