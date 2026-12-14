@@ -2,6 +2,13 @@
 
 All notable changes to MetaEngine MCP Server will be documented in this file.
 
+## [1.7.1] - 2026-12-10
+
+### Security
+
+- Restricted local JSON inputs to the configured workspace and removed file contents from malformed JSON errors. Versions 0.9.0 through 1.7.0 are affected. Update your MCP client pin to 1.7.1 and restart. See [GHSA-gcfv-7g4h-4p23](https://github.com/meta-engine/mcp-server/security/advisories/GHSA-gcfv-7g4h-4p23).
+- Thanks to [@liutongzhao](https://github.com/liutongzhao) for reporting the issue and verifying the fix.
+
 ## [1.7.0] - 2026-11-30
 
 ### Added
