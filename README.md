@@ -13,14 +13,16 @@ MetaEngine combines structured classes, interfaces, enums, collections, and gene
 
 ## Install
 
-Node.js 18 or later is required. Add the server to your MCP client's configuration:
+Node.js 20 or later is required. Use a maintained Node.js release. Add the server to your MCP client's configuration:
+
+If your client already pins an older version, update the pin to 1.7.1 and restart the client. See the [security advisory](https://github.com/meta-engine/mcp-server/security/advisories/GHSA-gcfv-7g4h-4p23).
 
 ```json
 {
   "mcpServers": {
     "metaengine": {
       "command": "npx",
-      "args": ["-y", "@metaengine/mcp-server@1.6.1"]
+      "args": ["-y", "@metaengine/mcp-server@1.7.1"]
     }
   }
 }
@@ -29,7 +31,7 @@ Node.js 18 or later is required. Add the server to your MCP client's configurati
 For Claude Code:
 
 ```bash
-claude mcp add metaengine -- npx -y @metaengine/mcp-server@1.6.1
+claude mcp add metaengine -- npx -y @metaengine/mcp-server@1.7.1
 ```
 
 The hosted service requires no API key or account. MCP clients include Claude Code, Claude Desktop, Cursor, Cline, and others with stdio support.
