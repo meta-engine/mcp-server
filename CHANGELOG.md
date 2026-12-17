@@ -2,6 +2,12 @@
 
 All notable changes to MetaEngine MCP Server will be documented in this file.
 
+## [1.8.0] - 2026-12-17
+
+### Added
+
+- Dart is now available for type-graph generation. Set `language` to `dart` in `generate_code`, local JSON specs, and inline or file-based recipes.
+
 ## [1.7.1] - 2026-12-10
 
 ### Security
