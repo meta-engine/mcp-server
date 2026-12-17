@@ -11,7 +11,7 @@ By using MetaEngine MCP Server ("the Service"), you agree to these Terms of Serv
 
 ## Description of Service
 
-MetaEngine MCP Server is a Model Context Protocol server that generates source code in multiple programming languages (TypeScript, Python, Go, C#, Java, Kotlin, Groovy, Scala, Swift, PHP, Rust) based on type specifications provided by AI assistants.
+MetaEngine MCP Server is a Model Context Protocol server that generates source code in multiple programming languages (TypeScript, Python, Go, C#, Java, Kotlin, Groovy, Scala, Swift, PHP, Rust, Dart) based on type specifications provided by AI assistants.
 
 The Service consists of:
 1. **Local MCP Server** — Runs on your machine over stdio via npm/npx

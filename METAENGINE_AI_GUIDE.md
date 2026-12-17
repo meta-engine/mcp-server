@@ -1,6 +1,6 @@
 # MetaEngine MCP — generation guide
 
-MetaEngine generates source files from structured type definitions and target-language code. Type and model generation supports TypeScript, Python, Go, C#, Java, Kotlin, Groovy, Scala, Swift, PHP, and Rust.
+MetaEngine generates source files from structured type definitions and target-language code. Type and model generation supports TypeScript, Python, Go, C#, Java, Kotlin, Groovy, Scala, Swift, PHP, Rust, and Dart.
 
 ## Choose a tool
 
@@ -72,6 +72,18 @@ The engine can normalize interface names. Use references to obtain the rendered 
 `Number` selects `int`. Use native `type: "decimal"` or `type: "double"` for those numeric types. Optional properties use the language's nullable representation. Configure nullable reference types and the language version in the consuming project.
 
 Use `templateRefs` for internal cross-namespace types in custom code. For a specific collection such as `List<T>`, use `type: "List<$item>"` with a reference. The language emitter chooses the collection spelling for a virtual `arrayTypes` definition.
+
+### Other languages
+
+Keep method bodies and native type expressions in the selected language. Python bodies need valid indentation. Go multi-file output needs a package/module layout appropriate to the consuming project. Add the generated code's required libraries to the target project.
+
+### Dart type graphs
+
+Set `language: "dart"` in `generate_code`, a native JSON spec loaded with `load_spec_from_file`, or a recipe passed to `generate_from_recipe`. Related classes in the same graph use relative imports between their generated `.dart` files. Use `isOptional: true` in a native property or a `?` suffix on a compact recipe field to produce a nullable type. [Dart recipe](./RECIPES.md#dart-type-graphs)
+
+### Dart schema converters
+
+Use `generate_sql` with `language: "dart"` for SQL models. Use `framework: "dart-dio"` in `generate_openapi`, `generate_graphql`, and `generate_protobuf` for Dio clients. GraphQL subscriptions follow the SDL. Protobuf generates unary Connect JSON clients and reports skipped streaming RPCs in warnings. Enable optional booleans with `true` and use `dartDioOptions` for millisecond timeout overrides.
 
 ### Other languages
 

@@ -64,6 +64,21 @@ Class, interface, and enum IDs default to `name`. Explicit IDs are useful for st
 
 Interfaces accept the same field-map form. Enum members also accept a map: `{"Pending":0,"Done":1}`, or string values such as `{"Ready":"ready"}`. Use one value kind consistently within an enum. Original property and enum-member arrays remain supported unchanged.
 
+## Dart type graphs
+
+Save this recipe in the workspace and pass its path as `recipeFilePath`, or supply it inline as `recipe`. It generates `catalog/product.dart` and `orders/order.dart`. The order imports the product and has an optional note rendered as `String?`.
+
+```json
+{
+  "recipeVersion": 1,
+  "language": "dart",
+  "classes": [
+    { "name": "Product", "id": "product", "path": "catalog", "properties": { "sku": "string" } },
+    { "name": "Order", "path": "orders", "properties": { "product": { "ref": "product" }, "note?": "string" } }
+  ]
+}
+```
+
 ## Repeated structures
 
 Templates declare parameter names and a body containing any of the eight native graph collections. Instances supply a list of parameter objects:

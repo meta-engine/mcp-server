@@ -15,14 +15,14 @@ MetaEngine combines structured classes, interfaces, enums, collections, and gene
 
 Node.js 20 or later is required. Use a maintained Node.js release. Add the server to your MCP client's configuration:
 
-If your client already pins an older version, update the pin to 1.7.1 and restart the client. See the [security advisory](https://github.com/meta-engine/mcp-server/security/advisories/GHSA-gcfv-7g4h-4p23).
+If your client pins a version before 1.7.1, update to 1.8.0 and restart the client. See the [security advisory](https://github.com/meta-engine/mcp-server/security/advisories/GHSA-gcfv-7g4h-4p23).
 
 ```json
 {
   "mcpServers": {
     "metaengine": {
       "command": "npx",
-      "args": ["-y", "@metaengine/mcp-server@1.7.1"]
+      "args": ["-y", "@metaengine/mcp-server@1.8.0"]
     }
   }
 }
@@ -31,7 +31,7 @@ If your client already pins an older version, update the pin to 1.7.1 and restar
 For Claude Code:
 
 ```bash
-claude mcp add metaengine -- npx -y @metaengine/mcp-server@1.7.1
+claude mcp add metaengine -- npx -y @metaengine/mcp-server@1.8.0
 ```
 
 The hosted service requires no API key or account. MCP clients include Claude Code, Claude Desktop, Cursor, Cline, and others with stdio support.
@@ -74,9 +74,11 @@ A version-controlled recipe can be invoked with `{"recipeFilePath":"specs/models
 | `generate_sql` | Generate model types from SQL DDL. |
 | `metaengine_initialize` | Load generation rules and language notes for the assistant. |
 
-Type and model generation supports TypeScript, Python, Go, C#, Java, Kotlin, Groovy, Scala, Swift, PHP, and Rust. OpenAPI client generation targets Angular, React, TypeScript Fetch, Go net/http, Java Spring, Python httpx, C# HttpClient, Kotlin Ktor, Rust Reqwest, Swift URLSession, and Dart Dio.
+Type and model generation supports TypeScript, Python, Go, C#, Java, Kotlin, Groovy, Scala, Swift, PHP, Rust, and Dart. OpenAPI client generation targets Angular, React, TypeScript Fetch, Go net/http, Java Spring, Python httpx, C# HttpClient, Kotlin Ktor, Rust Reqwest, Swift URLSession, and Dart Dio.
 
-Select Dart with `framework: "dart-dio"` in `generate_openapi`. Use `dartDioOptions` for Dio timeout overrides in milliseconds and OAuth2 refresh.
+Set `language: "dart"` in a native type graph or JSON recipe. [Dart type-graph example](./RECIPES.md#dart-type-graphs)
+
+For SQL models, use `language: "dart"` in `generate_sql`. For Dio clients, select `framework: "dart-dio"` in `generate_openapi`, `generate_graphql`, or `generate_protobuf`. Use `dartDioOptions` for the supported Dio client options.
 
 `generate_code`, `load_spec_from_file`, and `generate_from_recipe` share generation and file-writing behavior:
 
